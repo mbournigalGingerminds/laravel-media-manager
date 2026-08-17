@@ -45,7 +45,7 @@ class BasketDownloadController
 
         $basket->delete();
 
-        $response = response()->download($zipPath, 'basket.zip');
+        $response = response()->download($zipPath, 'basket.zip')->deleteFileAfterSend(true);
 
         app()->terminating(function () use ($tempFiles) {
             $this->cleanupTempFiles($tempFiles);
